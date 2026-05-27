@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KDAR — 한반도 아나키스트 네트워크</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stlye.css">
+<script src="script.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="header-left">
+    <button class="hamburger" id="hamburger" aria-label="메뉴">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo-block" href="#" onclick="navigate('home'); return false;">
+      <div class="logo-img">KDAR</div>
+      <div class="logo-text">
+        한반도 아나키스트 네트워크
+        <span>KOREAN DIRECT ACTION RADIUS</span>
+      </div>
+    </a>
+  </div>
+  <div class="header-right">
+    <button id="themeToggle" aria-label="테마 전환" title="테마 전환">🌙</button>
+    <div class="header-search">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="검색..." id="searchInput">
+    </div>
+    <a class="btn-join" href="#" onclick="navigate('contact'); return false;">연대 문의</a>
+  </div>
+</header>
+
+<div id="overlay"></div>
+
+<div id="layout">
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-section-label" style="display:flex;align-items:center;justify-content:space-between;">
+      <span>메인</span>
+      <button onclick="clearNotifs()" title="알림 모두 읽기" style="font-family:var(--mono);font-size:10px;font-weight:700;background:var(--red-dim);border:1px solid var(--red-border);color:var(--red3);padding:2px 8px;border-radius:3px;cursor:pointer;letter-spacing:0.03em;transition:all .15s;white-space:nowrap;" onmouseover="this.style.background='var(--red)';this.style.color='#fff';" onmouseout="this.style.background='var(--red-dim)';this.style.color='var(--red3)';">모두 읽기</button>
+    </div>
+    <a class="nav-item active" onclick="navigate('home')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      홈
+    </a>
+    <a class="nav-item" onclick="navigate('community')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      커뮤니티
+      <span class="nav-badge">3</span>
+    </a>
+    <a class="nav-item" onclick="navigate('notices')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      공지·소식
+      <span class="nav-badge">2</span>
+    </a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">단체</div>
+    <a class="nav-item" onclick="navigate('orgs')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      가맹 조직
+    </a>
+    <a class="nav-item" onclick="navigate('members')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      회원 목록
+    </a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">정보</div>
+    <a class="nav-item" onclick="navigate('about')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      네트워크 소개
+    </a>
+    <a class="nav-item" onclick="navigate('contact')">
+      <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      연락처
+    </a>
+  </div>
+  <div class="sidebar-footer">
+    <div>KDAR © 2025</div>
+    <div>저작권 없음 · 자유롭게 배포</div>
+    <div style="margin-top:6px;">
+      <a href="#">강령</a> · <a href="#">가입</a> · <a href="#">RSS</a>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="hero-kicker">Korean Direct Action Radius · Est. 2014</div>
+    <h1>한반도 아나키스트 네트워크<br><em>KDAR</em>에 오신 것을 환영합니다</h1>
+    <p>국가와 자본 없는 세상을 향해, 자율적으로 조직된 단체들의 수평적 연합.<br>직접 행동·상호부조·반위계의 원칙 아래 전국 12개 조직이 연대합니다.</p>
+    <div class="hero-actions">
+      <a class="btn-red" href="#" onclick="navigate('orgs'); return false;">가맹 조직 보기</a>
+      <a class="btn-ghost" href="#" onclick="navigate('about'); return false;">네트워크 소개</a>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="num">12</div><div class="lbl">가맹 조직</div></div>
+    <div class="stat-item"><div class="num">6</div><div class="lbl">지역 거점</div></div>
+    <div class="stat-item"><div class="num">340+</div><div class="lbl">활동 회원</div></div>
+    <div class="stat-item"><div class="num">11년</div><div class="lbl">활동 연혁</div></div>
+  </div>
+
+  <div class="home-grid">
+    <!-- FEED -->
+    <div class="feed-col">
+      <div class="feed-tabs">
+        <button class="feed-tab active" onclick="switchTab(this,'tab-latest')">최신 소식</button>
+        <button class="feed-tab" onclick="switchTab(this,'tab-statement')">성명·공지</button>
+        <button class="feed-tab" onclick="switchTab(this,'tab-event')">행사·집회</button>
+      </div>
+
+      <!-- composer -->
+      <div class="composer">
+        <div class="composer-avatar">✊</div>
+        <div class="composer-right">
+          <textarea id="postInput" placeholder="지금 무슨 일이 일어나고 있나요?"></textarea>
+          <div class="composer-actions">
+            <div class="composer-tools">
+              <button class="composer-tool" onclick="communityMsg()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </button>
+              <button class="composer-tool" onclick="communityMsg()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </button>
+            </div>
+            <button class="btn-red" style="padding:7px 18px;font-size:13px;" onclick="communityMsg()">게시</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-latest">
+        <div class="post post-pinned">
+          <div class="post-pinned-label">
+            <svg width="10" height="10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            고정 게시물
+          </div>
+          <div class="post-header">
+            <div class="post-avatar" style="background:var(--red-dim);border-color:var(--red-border);color:var(--red3);">K</div>
+            <div class="post-meta"><div class="post-name">KDAR 운영팀</div><div class="post-handle">@kdar_network</div></div>
+            <div class="post-time">공지</div>
+          </div>
+          <div class="post-body">
+            <span class="post-tag">공지</span>
+            <b>2025 전국 아나키스트 포럼</b> 참가 신청이 시작되었습니다. 7월 19~20일, 대구 자유문화공간. 숙박·식사 제공, 자유 토론 형식. 신청 마감 7월 1일.
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="communityMsg()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              47
+            </button>
+            <button class="post-action" onclick="communityMsg()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              댓글 12
+            </button>
+            <button class="post-action" onclick="showToast('링크가 복사되었습니다.')">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              공유
+            </button>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#1a1a3a;color:#a5b4fc;">서</div>
+            <div class="post-meta"><div class="post-name">서울자치연대</div><div class="post-handle">@seoul_jachi</div></div>
+            <div class="post-time">2시간 전</div>
+          </div>
+          <div class="post-body">
+            <span class="post-tag">소식</span>
+            마포구 새 공간 개소식이 6월 15일 오후 3시에 진행됩니다. 주거권 활동 거점 + 무료 법률 상담 공간으로 운영될 예정. 누구나 오세요 ✊
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>23</button>
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>댓글 5</button>
+            <button class="post-action" onclick="showToast('링크가 복사되었습니다.')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>공유</button>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#1a2a1a;color:#22c55e;">부</div>
+            <div class="post-meta"><div class="post-name">부산자유노동조합</div><div class="post-handle">@busan_labor</div></div>
+            <div class="post-time">5시간 전</div>
+          </div>
+          <div class="post-body">
+            <span class="post-tag">신규가맹</span>
+            KDAR 공식 가맹 조직이 되었습니다. 항만·물류 현장의 목소리를 네트워크에 더하겠습니다. 함께 싸워요. <a href="#">#직접행동 #노동해방</a>
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>61</button>
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>댓글 18</button>
+            <button class="post-action" onclick="showToast('링크가 복사되었습니다.')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>공유</button>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#2a1a1a;color:#fb923c;">광</div>
+            <div class="post-meta"><div class="post-name">광주자유공간</div><div class="post-handle">@gwangju_free</div></div>
+            <div class="post-time">어제</div>
+          </div>
+          <div class="post-body">
+            <span class="post-tag">후기</span>
+            3주년 기념 행사 후기 — 50여 명이 모여 반위계 워크숍, 상호부조 실천 발표, 아나키즘 영화 상영까지. 고맙습니다 모두. 내년엔 더 크게.
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>34</button>
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>댓글 9</button>
+            <button class="post-action" onclick="showToast('링크가 복사되었습니다.')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>공유</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-statement" style="display:none;">
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:var(--red-dim);border-color:var(--red-border);color:var(--red3);">K</div>
+            <div class="post-meta"><div class="post-name">KDAR 공동 성명</div><div class="post-handle">@kdar_network</div></div>
+            <div class="post-time">2025.05.17</div>
+          </div>
+          <div class="post-body"><span class="post-tag">성명</span><b>반전·평화 연대 집회에 관한 공동 성명</b><br><br>우리는 모든 전쟁과 군사 행동에 반대한다. 국가가 벌이는 폭력에 맞서 민중의 직접 행동만이 평화를 만들 수 있다.</div>
+          <div class="post-actions">
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>89</button>
+            <button class="post-action" onclick="navigate('notices')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>전문 보기</button>
+          </div>
+        </div>
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:var(--red-dim);border-color:var(--red-border);color:var(--red3);">K</div>
+            <div class="post-meta"><div class="post-name">KDAR 공동 성명</div><div class="post-handle">@kdar_network</div></div>
+            <div class="post-time">2025.04.28</div>
+          </div>
+          <div class="post-body"><span class="post-tag">성명</span><b>노동권 탄압에 맞선 긴급 성명</b><br><br>최근 연속된 노동 탄압에 맞서 KDAR은 긴급 연대 성명을 발표한다. 해고와 구속에 맞서 직접 행동으로 응답할 것이다.</div>
+          <div class="post-actions">
+            <button class="post-action" onclick="communityMsg()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>54</button>
+            <button class="post-action" onclick="navigate('notices')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>전문 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-event" style="display:none;">
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#1a1a2a;color:#a5b4fc;">D</div>
+            <div class="post-meta"><div class="post-name">대구자유문화공간</div><div class="post-handle">@daegu_free</div></div>
+            <div class="post-time">D-55</div>
+          </div>
+          <div class="post-body"><span class="post-tag">행사</span><b>2025 전국 아나키스트 포럼</b> · 7월 19~20일<br>대구 자유문화공간 · 숙박 제공 · 무료 참가<br>주제: "연대의 재구성 — 국가 없는 조직화"</div>
+          <div class="post-actions">
+            <button class="btn-red" style="padding:6px 14px;font-size:12px;" onclick="showToast('신청 페이지로 이동합니다.')">신청하기</button>
+          </div>
+        </div>
+        <div class="post">
+          <div class="post-header">
+            <div class="post-avatar" style="background:#1a1a3a;color:#a5b4fc;">서</div>
+            <div class="post-meta"><div class="post-name">서울자치연대</div><div class="post-handle">@seoul_jachi</div></div>
+            <div class="post-time">D-21</div>
+          </div>
+          <div class="post-body"><span class="post-tag">행사</span><b>공간 개소식</b> · 6월 15일 오후 3시<br>서울 마포구 · 누구나 환영</div>
+          <div class="post-actions">
+            <button class="post-action" onclick="showToast('일정이 저장되었습니다.')">일정 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div class="right-col">
+      <div class="widget">
+        <div class="widget-title">가맹 조직</div>
+        <div class="orgs-grid">
+          <a class="org-chip" href="#" onclick="navigate('orgs'); return false;"><div class="org-chip-dot"></div><span>서울자치연대</span></a>
+          <a class="org-chip" href="#" onclick="navigate('orgs'); return false;"><div class="org-chip-dot"></div><span>부산자유노동</span></a>
+          <a class="org-chip" href="#" onclick="navigate('orgs'); return false;"><div class="org-chip-dot"></div><span>광주자유공간</span></a>
+          <a class="org-chip" href="#" onclick="navigate('orgs'); return false;"><div class="org-chip-dot"></div><span>대구문화공간</span></a>
+          <a class="org-chip" href="#" onclick="navigate('orgs'); return false;"><div class="org-chip-dot"></div><span>인천상호부조</span></a>
+          <a class="org-chip" href="#" onclick="navigate('orgs'); return false;"><div class="org-chip-dot" style="background:var(--gray2)"></div><span>+7개 더보기</span></a>
+        </div>
+      </div>
+      <div class="widget">
+        <div class="widget-title">최근 공지</div>
+        <div id="notif-list">
+        <div class="notice-row" onclick="navigate('notices')"><span class="notice-badge2 nb-notice">공지</span><span class="notice-text2">2025 포럼 참가 신청 시작</span><span class="notice-date2">05.20</span></div>
+        <div class="notice-row" onclick="navigate('notices')"><span class="notice-badge2 nb-state">성명</span><span class="notice-text2">반전·평화 공동 성명</span><span class="notice-date2">05.17</span></div>
+        <div class="notice-row" onclick="navigate('notices')"><span class="notice-badge2 nb-news">소식</span><span class="notice-text2">부산자유노조 가맹</span><span class="notice-date2">05.12</span></div>
+        <div class="notice-row" onclick="navigate('notices')"><span class="notice-badge2 nb-event">행사</span><span class="notice-text2">총회 일정 공고</span><span class="notice-date2">05.08</span></div>
+        </div>
+      </div>
+      <div class="widget">
+        <div class="widget-title">온라인 회원</div>
+        <div class="member-row"><div class="member-av" style="background:var(--red-dim);color:var(--red3);">K</div><div class="member-info"><div class="member-name">KDAR 운영팀</div><div class="member-sub">네트워크 운영</div></div><div class="member-status status-online"></div></div>
+        <div class="member-row"><div class="member-av" style="background:#1a1a3a;color:#a5b4fc;">이</div><div class="member-info"><div class="member-name">이아무개</div><div class="member-sub">서울자치연대</div></div><div class="member-status status-online"></div></div>
+        <div class="member-row"><div class="member-av" style="background:#1a2a1a;color:#22c55e;">김</div><div class="member-info"><div class="member-name">김아무개</div><div class="member-sub">광주자유공간</div></div><div class="member-status status-idle"></div></div>
+        <div class="member-row"><div class="member-av">박</div><div class="member-info"><div class="member-name">박아무개</div><div class="member-sub">인천상호부조회</div></div><div class="member-status status-offline"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ORGS ══ -->
+<div class="page" id="page-orgs">
+  <div class="page-header"><h2>가맹 조직</h2><p>KDAR 네트워크에 연대하는 전국 자율 조직들</p></div>
+  <div class="orgs-full-grid">
+    <a class="org-card" href="#" onclick="showToast('조직 상세 페이지 준비 중'); return false;">
+      <div class="org-card-header"><div class="org-icon">서</div><div><div class="org-name">서울자치연대</div><div class="org-region">서울</div></div></div>
+      <div class="org-desc">서울 지역 자율 조직 운동의 거점. 주거권·노동권 현장 활동 중심. 마포 공간 운영 중.</div>
+      <div class="org-tags"><span class="org-tag red">주거권</span><span class="org-tag red">노동권</span><span class="org-tag">직접행동</span></div>
+      <div class="org-card-footer"><span class="org-member-count">회원 58명</span><div class="member-status status-online"></div></div>
+    </a>
+    <a class="org-card" href="#" onclick="showToast('조직 상세 페이지 준비 중'); return false;">
+      <div class="org-card-header"><div class="org-icon">부</div><div><div class="org-name">부산자유노동조합</div><div class="org-region">부산</div></div></div>
+      <div class="org-desc">항만·물류 노동자 중심의 자율 노동 조직. 2025년 5월 신규 가맹. 반위계 내부 구조.</div>
+      <div class="org-tags"><span class="org-tag red">노동운동</span><span class="org-tag red">신규</span><span class="org-tag">항만</span></div>
+      <div class="org-card-footer"><span class="org-member-count">회원 44명</span><div class="member-status status-online"></div></div>
+    </a>
+    <a class="org-card" href="#" onclick="showToast('조직 상세 페이지 준비 중'); return false;">
+      <div class="org-card-header"><div class="org-icon">광</div><div><div class="org-name">광주자유공간</div><div class="org-region">광주</div></div></div>
+      <div class="org-desc">문화·예술·교육 활동을 통한 아나키즘 실천. 커뮤니티 허브. 2022년 창립.</div>
+      <div class="org-tags"><span class="org-tag red">문화</span><span class="org-tag red">교육</span><span class="org-tag">공간운영</span></div>
+      <div class="org-card-footer"><span class="org-member-count">회원 32명</span><div class="member-status status-online"></div></div>
+    </a>
+    <a class="org-card" href="#" onclick="showToast('조직 상세 페이지 준비 중'); return false;">
+      <div class="org-card-header"><div class="org-icon">대</div><div><div class="org-name">대구자유문화공간</div><div class="org-region">대구</div></div></div>
+      <div class="org-desc">포럼·세미나·출판 활동. 전국 네트워크 학술 허브. 연간 포럼 주최.</div>
+      <div class="org-tags"><span class="org-tag red">출판</span><span class="org-tag red">세미나</span><span class="org-tag">포럼</span></div>
+      <div class="org-card-footer"><span class="org-member-count">회원 27명</span><div class="member-status status-idle"></div></div>
+    </a>
+    <a class="org-card" href="#" onclick="showToast('조직 상세 페이지 준비 중'); return false;">
+      <div class="org-card-header"><div class="org-icon">인</div><div><div class="org-name">인천상호부조회</div><div class="org-region">인천</div></div></div>
+      <div class="org-desc">이주 노동자·빈곤층 대상 실질적 상호부조 및 생활 지원 활동.</div>
+      <div class="org-tags"><span class="org-tag red">상호부조</span><span class="org-tag">이주노동</span><span class="org-tag">생활지원</span></div>
+      <div class="org-card-footer"><span class="org-member-count">회원 41명</span><div class="member-status status-online"></div></div>
+    </a>
+    <a class="org-card" href="#" onclick="showToast('조직 상세 페이지 준비 중'); return false;">
+      <div class="org-card-header"><div class="org-icon">제</div><div><div class="org-name">제주해방연대</div><div class="org-region">제주</div></div></div>
+      <div class="org-desc">군사화·관광자본에 맞선 제주 지역 자율 조직. 환경 직접 행동.</div>
+      <div class="org-tags"><span class="org-tag red">반군사</span><span class="org-tag red">환경</span><span class="org-tag">직접행동</span></div>
+      <div class="org-card-footer"><span class="org-member-count">회원 19명</span><div class="member-status status-offline"></div></div>
+    </a>
+  </div>
+</div>
+
+<!-- ══ COMMUNITY ══ -->
+<div class="page" id="page-community">
+  <div class="page-header"><h2>커뮤니티</h2><p>토론·질문·활동 공유 공간</p></div>
+  <div class="community-layout">
+    <div class="thread-list">
+      <div class="thread-item">
+        <div class="thread-votes">
+          <button class="vote-btn up" onclick="communityMsg()">▲</button>
+          <span class="vote-count">34</span>
+          <button class="vote-btn" onclick="communityMsg()">▼</button>
+        </div>
+        <div class="thread-content">
+          <div class="thread-title">아나키즘 입문 — 어떤 책부터 읽으면 좋을까요?</div>
+          <div class="thread-meta"><span class="thread-author">이아무개 · 서울자치연대</span><span class="post-tag" style="margin:0;">질문</span><span class="thread-time">3시간 전</span></div>
+          <div class="thread-stats"><span class="thread-stat"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>12</span><span class="thread-stat"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>142</span></div>
+        </div>
+      </div>
+      <div class="thread-item">
+        <div class="thread-votes">
+          <button class="vote-btn" onclick="communityMsg()">▲</button>
+          <span class="vote-count">28</span>
+          <button class="vote-btn" onclick="communityMsg()">▼</button>
+        </div>
+        <div class="thread-content">
+          <div class="thread-title">7월 포럼 세션 제안 — "디지털 시대의 수평적 조직화"</div>
+          <div class="thread-meta"><span class="thread-author">박아무개 · 인천상호부조회</span><span class="post-tag" style="margin:0;">제안</span><span class="thread-time">어제</span></div>
+          <div class="thread-stats"><span class="thread-stat"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>8</span><span class="thread-stat"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>88</span></div>
+        </div>
+      </div>
+      <div class="thread-item">
+        <div class="thread-votes">
+          <button class="vote-btn" onclick="communityMsg()">▲</button>
+          <span class="vote-count">19</span>
+          <button class="vote-btn" onclick="communityMsg()">▼</button>
+        </div>
+        <div class="thread-content">
+          <div class="thread-title">지역별 상호부조 네트워크 지도 만들기 — 참여자 모집</div>
+          <div class="thread-meta"><span class="thread-author">김아무개 · 광주자유공간</span><span class="post-tag" style="margin:0;">프로젝트</span><span class="thread-time">3일 전</span></div>
+          <div class="thread-stats"><span class="thread-stat"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>6</span><span class="thread-stat"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>201</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="community-sidebar">
+      <div class="widget-title">채널</div>
+      <div class="channel-list">
+        <div class="channel-item active"><span class="channel-hash">#</span>전체</div>
+        <div class="channel-item"><span class="channel-hash">#</span>공지·성명</div>
+        <div class="channel-item"><span class="channel-hash">#</span>토론·질문</div>
+        <div class="channel-item"><span class="channel-hash">#</span>행사·집회</div>
+        <div class="channel-item"><span class="channel-hash">#</span>자료 공유</div>
+        <div class="channel-item"><span class="channel-hash">#</span>서울</div>
+        <div class="channel-item"><span class="channel-hash">#</span>부산</div>
+        <div class="channel-item"><span class="channel-hash">#</span>광주</div>
+        <div class="channel-item"><span class="channel-hash">#</span>대구</div>
+        <div class="channel-item"><span class="channel-hash">#</span>인천</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NOTICES ══ -->
+<div class="page" id="page-notices">
+  <div class="page-header"><h2>공지·소식</h2><p>KDAR 네트워크 공식 공지 및 가맹 조직 소식</p></div>
+  <div class="notices-full">
+    <div class="notice-row"><span class="notice-badge2 nb-notice">공지</span><span class="notice-text2"><b>2025 전국 아나키스트 포럼 개최 안내 및 참가 신청</b><br><span style="font-size:12px;color:var(--gray2);">7월 19~20일, 대구 자유문화공간. 신청 마감 7월 1일.</span></span><span class="notice-date2">2025.05.20</span></div>
+    <div class="notice-row"><span class="notice-badge2 nb-state">성명</span><span class="notice-text2"><b>반전·평화 연대 집회에 관한 KDAR 공동 성명</b><br><span style="font-size:12px;color:var(--gray2);">가맹 12개 조직 연서.</span></span><span class="notice-date2">2025.05.17</span></div>
+    <div class="notice-row"><span class="notice-badge2 nb-news">소식</span><span class="notice-text2"><b>부산자유노동조합 신규 가맹 환영</b><br><span style="font-size:12px;color:var(--gray2);">이로써 KDAR 가맹 조직은 12개가 되었습니다.</span></span><span class="notice-date2">2025.05.12</span></div>
+    <div class="notice-row"><span class="notice-badge2 nb-notice">공지</span><span class="notice-text2"><b>2025년 2분기 정기 총회 일정 및 안건 공고</b><br><span style="font-size:12px;color:var(--gray2);">7월 첫째 주 토요일, 온라인+서울 거점.</span></span><span class="notice-date2">2025.05.08</span></div>
+    <div class="notice-row"><span class="notice-badge2 nb-event">행사</span><span class="notice-text2"><b>광주 자유공간 3주년 기념 행사 후기</b><br><span style="font-size:12px;color:var(--gray2);">50여 명 참가. 워크숍, 영화 상영 진행.</span></span><span class="notice-date2">2025.05.03</span></div>
+    <div class="notice-row"><span class="notice-badge2 nb-state">성명</span><span class="notice-text2"><b>노동권 탄압에 맞선 긴급 연대 성명</b></span><span class="notice-date2">2025.04.28</span></div>
+    <div class="notice-row"><span class="notice-badge2 nb-event">행사</span><span class="notice-text2"><b>상호부조 실천 워크숍 — 서울·대구·인천 동시 진행</b></span><span class="notice-date2">2025.04.20</span></div>
+  </div>
+</div>
+
+<!-- ══ MEMBERS ══ -->
+<div class="page" id="page-members">
+  <div class="page-header"><h2>회원 목록</h2><p>KDAR 네트워크 활동 회원 (340+명)</p></div>
+  <div class="members-table-wrap">
+    <table class="members-table">
+      <thead><tr><th>이름</th><th>소속 조직</th><th>역할</th><th>지역</th><th>가입일</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td><div class="member-name-cell"><div class="member-av-lg" style="background:var(--red-dim);color:var(--red3);">K</div>KDAR 운영팀</div></td><td>네트워크 직속</td><td><span class="role-badge role-core">운영</span></td><td>전국</td><td>2014.03</td><td><div style="display:flex;align-items:center;gap:5px;"><div class="member-status status-online"></div><span style="font-size:12px;color:var(--gray);">온라인</span></div></td></tr>
+        <tr><td><div class="member-name-cell"><div class="member-av-lg" style="background:#1a1a3a;color:#a5b4fc;">이</div>이아무개</div></td><td>서울자치연대</td><td><span class="role-badge role-org">조직</span></td><td>서울</td><td>2019.07</td><td><div style="display:flex;align-items:center;gap:5px;"><div class="member-status status-online"></div><span style="font-size:12px;color:var(--gray);">온라인</span></div></td></tr>
+        <tr><td><div class="member-name-cell"><div class="member-av-lg" style="background:#1a2a1a;color:#22c55e;">김</div>김아무개</div></td><td>광주자유공간</td><td><span class="role-badge role-org">조직</span></td><td>광주</td><td>2022.01</td><td><div style="display:flex;align-items:center;gap:5px;"><div class="member-status status-idle"></div><span style="font-size:12px;color:var(--gray);">자리비움</span></div></td></tr>
+        <tr><td><div class="member-name-cell"><div class="member-av-lg">박</div>박아무개</div></td><td>인천상호부조회</td><td><span class="role-badge role-member">회원</span></td><td>인천</td><td>2023.05</td><td><div style="display:flex;align-items:center;gap:5px;"><div class="member-status status-offline"></div><span style="font-size:12px;color:var(--gray);">오프라인</span></div></td></tr>
+        <tr><td><div class="member-name-cell"><div class="member-av-lg" style="background:#2a1a1a;color:#fb923c;">최</div>최아무개</div></td><td>부산자유노동조합</td><td><span class="role-badge role-member">회원</span></td><td>부산</td><td>2025.05</td><td><div style="display:flex;align-items:center;gap:5px;"><div class="member-status status-online"></div><span style="font-size:12px;color:var(--gray);">온라인</span></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="page-about">
+  <div class="page-header"><h2>네트워크 소개</h2><p>한반도 아나키스트 네트워크 KDAR — Korean Direct Action Radius</p></div>
+  <div class="about-body">
+    <div class="about-quote">
+      <p>"아나키즘은 파괴가 아닌 창조다. 지배 없는 사회를 향한 실천적 상상력이다."</p>
+      <cite>— KDAR 강령, 2014</cite>
+    </div>
+    <h3 style="font-family:var(--serif);font-size:1.15rem;margin-bottom:0.9rem;">우리는 누구인가</h3>
+    <p style="color:var(--gray);line-height:1.9;margin-bottom:1.8rem;font-size:14px;">KDAR은 2014년 창립된 아나키즘 연합 조직입니다. 위계적 중앙 조직이 아닌, 각 가맹 단체가 완전한 자율성을 유지하면서 공동의 원칙 아래 수평적으로 연대합니다. 국가, 자본, 모든 형태의 지배 구조에 반대하며 직접 행동과 상호부조를 통해 다른 세상을 만들어 나갑니다.</p>
+    <h3 style="font-family:var(--serif);font-size:1.15rem;margin-bottom:1rem;">강령 원칙</h3>
+    <div class="principle-grid">
+      <div class="principle-card"><div class="principle-num">P.01</div><div class="principle-title">자율성</div><div class="principle-desc">어떤 상위 기구도 가맹 단체에 지시를 내릴 수 없다. 각 조직의 결정권은 완전히 독립적이다.</div></div>
+      <div class="principle-card"><div class="principle-num">P.02</div><div class="principle-title">수평성</div><div class="principle-desc">모든 결정은 합의와 직접 민주주의로 이루어진다. 지도자나 간부 체계를 두지 않는다.</div></div>
+      <div class="principle-card"><div class="principle-num">P.03</div><div class="principle-title">상호부조</div><div class="principle-desc">경쟁이 아닌 협력으로 공동체를 유지한다. 서로 돕는 실천이 운동의 기반이다.</div></div>
+      <div class="principle-card"><div class="principle-num">P.04</div><div class="principle-title">직접 행동</div><div class="principle-desc">대리인이나 국가 제도를 통하지 않고, 문제에 직접 개입하는 실천을 우선한다.</div></div>
+      <div class="principle-card"><div class="principle-num">P.05</div><div class="principle-title">반위계</div><div class="principle-desc">성별·인종·계급 등 모든 형태의 억압 구조에 반대하며, 내부에서도 이를 실천한다.</div></div>
+      <div class="principle-card"><div class="principle-num">P.06</div><div class="principle-title">연대</div><div class="principle-desc">국경을 넘어 전 세계 아나키스트·반권위주의 운동과 연대한다.</div></div>
+    </div>
+    <h3 style="font-family:var(--serif);font-size:1.15rem;margin-bottom:1.1rem;margin-top:0.5rem;">연혁</h3>
+    <div class="timeline">
+      <div class="tl-item current"><div class="tl-date">2014.03</div><div class="tl-text">KDAR 창립 — 서울·부산·광주 3개 조직 발기</div></div>
+      <div class="tl-item"><div class="tl-date">2017</div><div class="tl-text">강령 개정 · 대구·인천 가맹</div></div>
+      <div class="tl-item"><div class="tl-date">2020</div><div class="tl-text">온라인 네트워크 구축 · 전국 포럼 시작</div></div>
+      <div class="tl-item"><div class="tl-date">2023</div><div class="tl-text">제주해방연대 가맹 · 회원 300명 돌파</div></div>
+      <div class="tl-item current"><div class="tl-date">2025</div><div class="tl-text">12개 가맹 조직 · 부산자유노동조합 신규 가맹</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="page-contact">
+  <div class="page-header"><h2>연락처</h2><p>연대 문의, 가맹 신청, 취재 문의</p></div>
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div class="contact-label">연락 채널</div>
+      <div class="contact-info-item"><div class="contact-info-icon"><svg width="18" height="18" fill="none" stroke="var(--red3)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="contact-info-text"><div class="title">이메일</div><div class="val">contact@kdar.net</div></div></div>
+      <div class="contact-info-item"><div class="contact-info-icon"><svg width="18" height="18" fill="none" stroke="var(--red3)" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2H3v16h5l3 3 3-3h7z"/></svg></div><div class="contact-info-text"><div class="title">텔레그램</div><div class="val">t.me/kdar_network</div></div></div>
+      <div class="contact-info-item"><div class="contact-info-icon"><svg width="18" height="18" fill="none" stroke="var(--red3)" stroke-width="2" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div><div class="contact-info-text"><div class="title">트위터 / X</div><div class="val">@kdar_network</div></div></div>
+      <div class="contact-info-item"><div class="contact-info-icon"><svg width="18" height="18" fill="none" stroke="var(--red3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div><div class="contact-info-text"><div class="title">GitHub</div><div class="val">github.com/kdar-network</div></div></div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-label">연대·가맹 문의</div>
+      <div class="contact-form">
+        <div class="form-group"><label>단체/개인 이름</label><input type="text" placeholder="홍길동 / OO연대"></div>
+        <div class="form-group"><label>이메일</label><input type="email" placeholder="contact@example.org"></div>
+        <div class="form-group"><label>문의 유형</label><select><option>가맹 신청</option><option>연대 제안</option><option>취재 문의</option><option>일반 문의</option></select></div>
+        <div class="form-group"><label>내용</label><textarea placeholder="문의 내용을 입력해 주세요."></textarea></div>
+        <button class="btn-red" style="width:100%;padding:11px;" onclick="showToast('문의가 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.')">보내기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</body>
+</html>

@@ -9,19 +9,35 @@ function clearNotifs() {
 }
 
 // ── THEME ──
-const html = document.documentElement;
-const themeBtn = document.getElementById('themeToggle');
+window.addEventListener('DOMContentLoaded', () => {
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
 
-function setTheme(t) {
-  html.setAttribute('data-theme', t);
-  themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
-  localStorage.setItem('kdar-theme', t);
-}
+  // 버튼 요소가 정상적으로 로드되었을 때만 트리거 실행 (런타임 에러 가드)
+  if (themeBtn) {
+    function setTheme(t) {
+      html.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
+      localStorage.setItem('kdar-theme', t);
+    }
 
-themeBtn.addEventListener('click', () => {
-  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    themeBtn.addEventListener('click', () => {
+      // 데이터 속성이 없거나 light인 경우 dark로, 그렇지 않으면 light로 전환
+      const currentTheme = html.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    // 1. 저장된 테마 세션 검사 후 복원
+    const saved = localStorage.getItem('kdar-theme');
+    if (saved) {
+      setTheme(saved);
+    } else {
+      // 2. 저장된 테마가 없다면 현재 HTML 속성이나 OS 설정을 기반으로 기본값 지정
+      const current = html.getAttribute('data-theme') || 'dark';
+      setTheme(current);
+    }
+  }
 });
-
 // restore saved theme
 const saved = localStorage.getItem('kdar-theme');
 if (saved) setTheme(saved);
